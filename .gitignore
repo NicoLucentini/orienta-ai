@@ -1,0 +1,44 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+.env
+.env.local
+.env.production
+
+# Datos MINEDUC (archivos grandes)
+data/mineduc-raw/**/*.rar
+data/mineduc-raw/**/*.csv
+data/mineduc-raw/**/*.xlsx
+data/mineduc-raw/**/*.xls
+
+# Datos procesados (pueden ser grandes)
+data/processed/*.json
+
+# Keep directory structure but ignore contents
+!data/mineduc-raw/README.md
+!data/mineduc-raw/matricula/.gitkeep
+!data/mineduc-raw/titulados/.gitkeep
+!data/mineduc-raw/admision/.gitkeep
+!data/processed/.gitkeep

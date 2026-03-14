@@ -1,0 +1,56 @@
+# fly.toml app configuration file generated for vocari-api on 2026-03-09T12:34:46-03:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'vocari-api'
+primary_region = 'gru'
+kill_signal = 'SIGTERM'
+kill_timeout = '30s'
+
+[build]
+  dockerfile = 'Dockerfile'
+
+[deploy]
+  strategy = 'rolling'
+
+[env]
+  API_V1_PREFIX = '/api/v1'
+  # DEV_TOKEN_SECRET se configura via: fly secrets set DEV_TOKEN_SECRET=<valor>
+  APP_ENV = 'production'
+  APP_NAME = 'vocari-backend'
+  DATABASE_MAX_OVERFLOW = '10'
+  DATABASE_POOL_SIZE = '5'
+  DEBUG = 'false'
+  HOST = '0.0.0.0'
+  JWT_ACCESS_TOKEN_EXPIRE_MINUTES = '30'
+  JWT_ALGORITHM = 'HS256'
+  JWT_REFRESH_TOKEN_EXPIRE_DAYS = '7'
+  LOG_FORMAT = 'json'
+  LOG_LEVEL = 'INFO'
+  OPENROUTER_BASE_URL = 'https://openrouter.ai/api/v1'
+  OPENROUTER_DEFAULT_MODEL = 'anthropic/claude-3.5-sonnet'
+  OPENROUTER_MAX_CONCURRENT = '5'
+  OPENROUTER_MAX_RETRIES = '3'
+  OPENROUTER_TIMEOUT_SECONDS = '30'
+  PORT = '8080'
+  RATE_LIMIT_PER_HOUR = '1000'
+  RATE_LIMIT_PER_MINUTE = '60'
+  RELOAD = 'false'
+  WORKERS = '2'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = false
+  auto_start_machines = false
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = 'requests'
+    hard_limit = 150
+    soft_limit = 100
+
+[[vm]]
+  size = 'shared-cpu-1x'
+  memory = '256mb'
